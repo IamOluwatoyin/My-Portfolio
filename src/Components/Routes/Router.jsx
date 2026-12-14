@@ -4,11 +4,16 @@ import Layout from './Layout.jsx'
 import RecruitmentEmailAutomation from '../CaseStudy/RecruitmentEmailAutomation.jsx'
 import ConferenceRegistration from '../CaseStudy/ConferenceRegistration.jsx'
 import WebsiteFAQAssistant from '../CaseStudy/WebsiteFAQAssistant.jsx'
+import OutreachOps from '../CaseStudy/OutreachOps.jsx'
 
 export const Router = createBrowserRouter([
   {
     path: '/',
     element: <Layout />
+  },
+  {
+    path: '/case-study/outreachops',
+    element: <OutreachOps />
   },
   {
     path: '/case-study/recruitment-email-automation',

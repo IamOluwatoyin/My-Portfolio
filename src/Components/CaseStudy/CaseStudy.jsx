@@ -2,7 +2,17 @@ import React from "react";
 import { useNavigate } from "react-router-dom";
 import Header from "../Header/Header";
 
-const CaseStudy = ({ title, subtitle, problem, solution, role, impact, videoUrl }) => {
+const CaseStudy = ({
+  title,
+  subtitle,
+  problem,
+  solution,
+  role,
+  impact,
+  impactTitle = "Expected Impact",
+  videoUrl,
+  videoLink,
+}) => {
   const navigate = useNavigate();
 
   const handleBackToAutomations = () => {
@@ -28,23 +38,28 @@ const CaseStudy = ({ title, subtitle, problem, solution, role, impact, videoUrl 
             </p>
           </div>
 
-          {/* Video Placeholder */}
-          <div className="w-full aspect-video bg-black rounded-xl overflow-hidden shadow-lg flex items-center justify-center">
-            {videoUrl ? (
-              <iframe
-                src={videoUrl}
-                title={title}
-                className="w-full h-full"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-              />
-            ) : (
-              <div className="text-center text-white p-8">
-                <p className="text-2xl font-heading mb-2">Demo Video</p>
-                <p className="text-gray-400 font-body">Coming Soon</p>
-              </div>
-            )}
-          </div>
+          {videoLink ? (
+            <div className="text-center">
+              <a href={videoLink} className="primary-link">Watch walkthrough</a>
+            </div>
+          ) : (
+            <div className="w-full aspect-video bg-black rounded-xl overflow-hidden shadow-lg flex items-center justify-center">
+              {videoUrl ? (
+                <iframe
+                  src={videoUrl}
+                  title={title}
+                  className="w-full h-full"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                />
+              ) : (
+                <div className="text-center text-white p-8">
+                  <p className="text-2xl font-heading mb-2">Demo Video</p>
+                  <p className="text-gray-400 font-body">Coming Soon</p>
+                </div>
+              )}
+            </div>
+          )}
         </div>
       </section>
 
@@ -84,7 +99,7 @@ const CaseStudy = ({ title, subtitle, problem, solution, role, impact, videoUrl 
           {/* Impact */}
           <div className="bg-white rounded-xl p-8 shadow-md">
             <h2 className="text-2xl font-bold font-heading text-yellow-600 mb-4">
-              Expected Impact
+              {impactTitle}
             </h2>
             <ul className="font-body leading-relaxed text-lg list-disc list-inside space-y-2">
               {impact.map((item, index) => (

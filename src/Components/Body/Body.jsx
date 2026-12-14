@@ -18,6 +18,7 @@ import emailjs from "@emailjs/browser";
 import { toast } from "react-toastify";
 import Header from "../Header/Header";
 import BackToTopButton from "../BackToTopButton";
+import { GROWTHLENS_DEMO_URL, OUTREACHOPS_DEMO_URL } from "../../projectDemos";
 
 const RESUME_URL =
   "/documents/Oluwatoyin_Olatorera_Solomon_Automation_Engineer_CV.pdf";
@@ -57,6 +58,14 @@ const frontendProjects = [
 ];
 
 const automationProjects = [
+  {
+    title: "OutreachOps",
+    tools: "n8n · Airtable · Slack",
+    description:
+      "Validates sales activity in Airtable, flags duplicate prospects, sends Slack alerts and gives the team a daily outreach summary.",
+    route: "/case-study/outreachops",
+    demoUrl: OUTREACHOPS_DEMO_URL,
+  },
   {
     title: "Recruitment Email Automation",
     tools: "n8n · Email · Conditional logic",
@@ -363,8 +372,8 @@ const Body = () => {
                     ))}
                   </div>
                   <div className="mt-8 flex flex-wrap gap-3">
-                    <a href="https://growthlens360.vercel.app" className="primary-link">
-                      View live project <FaArrowRight />
+                    <a href={GROWTHLENS_DEMO_URL} className="primary-link">
+                      Watch demo <FaArrowRight aria-hidden="true" />
                     </a>
                     <a href="https://github.com/IamOluwatoyin/Growthlens360" className="secondary-link">
                       View source <FaGithub />
@@ -385,15 +394,22 @@ const Body = () => {
               and build a reliable workflow around the people using it.
             </p>
 
-            <div className="mt-10 grid gap-6 lg:grid-cols-3">
+            <div className="mt-10 grid gap-6 md:grid-cols-2">
               {automationProjects.map((project) => (
                 <article key={project.title} className="flex flex-col rounded-3xl bg-white p-6 shadow-sm transition-[transform,box-shadow] duration-300 hover:-translate-x-1 hover:-translate-y-1 hover:shadow-[12px_12px_0_0_#eab308] focus-within:-translate-x-1 focus-within:-translate-y-1 focus-within:shadow-[12px_12px_0_0_#eab308] motion-reduce:transform-none motion-reduce:transition-none sm:p-8">
                   <p className="text-sm font-bold text-green-700">{project.tools}</p>
                   <h3 className="mt-4 text-2xl font-bold">{project.title}</h3>
                   <p className="mt-4 flex-1 leading-7 text-slate-700">{project.description}</p>
-                  <Link to={project.route} className="mt-7 inline-flex items-center gap-2 font-bold text-yellow-600 hover:text-yellow-700">
-                    View case study <FaArrowRight />
-                  </Link>
+                  <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
+                    {project.demoUrl && (
+                      <a href={project.demoUrl} className="primary-link">
+                        Watch walkthrough <FaArrowRight aria-hidden="true" />
+                      </a>
+                    )}
+                    <Link to={project.route} className="inline-flex items-center gap-2 font-bold text-yellow-600 hover:text-yellow-700">
+                      View case study <FaArrowRight aria-hidden="true" />
+                    </Link>
+                  </div>
                 </article>
               ))}
             </div>
