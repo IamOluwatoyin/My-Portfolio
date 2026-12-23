@@ -5,12 +5,19 @@ import RecruitmentEmailAutomation from '../CaseStudy/RecruitmentEmailAutomation.
 import ConferenceRegistration from '../CaseStudy/ConferenceRegistration.jsx'
 import WebsiteFAQAssistant from '../CaseStudy/WebsiteFAQAssistant.jsx'
 import OutreachOps from '../CaseStudy/OutreachOps.jsx'
+import WestbridgeLegal from '../CaseStudy/WestbridgeLegal.jsx'
 
 export const Router = createBrowserRouter([
   {
     path: '/',
     element: <Layout />
   },
+
+  {
+  path: "/case-study/westbridge-legal",
+  element: <WestbridgeLegal />,
+},
+
   {
     path: '/case-study/outreachops',
     element: <OutreachOps />

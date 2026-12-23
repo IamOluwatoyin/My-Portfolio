@@ -18,8 +18,11 @@ import emailjs from "@emailjs/browser";
 import { toast } from "react-toastify";
 import Header from "../Header/Header";
 import BackToTopButton from "../BackToTopButton";
-import { GROWTHLENS_DEMO_URL, OUTREACHOPS_DEMO_URL } from "../../projectDemos";
-
+import {
+  GROWTHLENS_DEMO_URL,
+  OUTREACHOPS_DEMO_URL,
+  WESTBRIDGE_DEMO_URL,
+} from "../../projectDemos";
 const RESUME_URL =
   "/documents/Oluwatoyin_Olatorera_Solomon_Automation_Engineer_CV.pdf";
 
@@ -58,6 +61,16 @@ const frontendProjects = [
 ];
 
 const automationProjects = [
+
+  {
+  title: "Westbridge Legal",
+  tools: "n8n · Gemini AI · Gmail · Slack · Google Sheets",
+  description:
+    "Classifies incoming emails, prepares AI-generated drafts for human review, routes enquiries to relevant departments and maintains a central audit log.",
+  route: "/case-study/westbridge-legal",
+  demoUrl: WESTBRIDGE_DEMO_URL,
+},
+
   {
     title: "OutreachOps",
     tools: "n8n · Airtable · Slack",
@@ -67,6 +80,8 @@ const automationProjects = [
     demoUrl: OUTREACHOPS_DEMO_URL,
   },
   {
+
+
     title: "Recruitment Email Automation",
     tools: "n8n · Email · Conditional logic",
     description:
